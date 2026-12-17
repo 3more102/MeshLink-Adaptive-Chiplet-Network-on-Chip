@@ -11,7 +11,7 @@ Install Icarus Verilog, then run `make test`. Optional: `make lint` with Verilat
 Ports are Local, North, East, South, West (0..4). Top eight data bits encode destination X and Y as four-bit unsigned values. All remaining bits are payload. One flit constitutes one packet. North means increasing Y.
 
 ## Scope and limitations
-No ingress FIFOs, credits, virtual channels, mesh fabric, UCIe/AXI integration, adaptive routing, packet segmentation, or CDC yet. Input producers must keep valid and data stable until ready. XY routing requires topology-consistent connectivity and an appropriately provisioned network.
+No ingress FIFOs, credits, virtual channels, mesh fabric, UCIe/AXI integration, adaptive routing, packet segmentation, or CDC yet. Input producers must keep valid and data stable until ready. Each output retains its selected input while stalled, and advances its round-robin pointer only when a flit transfers. XY routing requires topology-consistent connectivity and an appropriately provisioned network.
 
 ## Roadmap
 1. Add registered input FIFOs and randomized self-checking tests.
