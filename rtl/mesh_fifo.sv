@@ -17,8 +17,8 @@ module mesh_fifo #(
  logic [W-1:0] mem [0:DEPTH-1];
  logic [AW-1:0] rd_ptr,wr_ptr;
  logic push,pop;
- assign s_ready=(occupancy<DEPTH) || (m_valid && m_ready);
- assign m_valid=(occupancy!=0);
+ assign s_ready=rst_n && ((occupancy<DEPTH) || (m_valid && m_ready));
+ assign m_valid=rst_n && (occupancy!=0);
  assign m_data=mem[rd_ptr];
  assign push=s_valid && s_ready;
  assign pop=m_valid && m_ready;
