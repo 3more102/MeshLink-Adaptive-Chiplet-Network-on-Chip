@@ -39,6 +39,10 @@ module mesh_router #(
        end
      end
    end
+   // Combinational links must not advertise transfers while reset is active.
+   if (!rst_n) begin
+     in_ready='0; out_valid='0; out_data='0; grant='0;
+   end
  end
  always_ff @(posedge clk or negedge rst_n) begin
    if (!rst_n) rr<='0;
